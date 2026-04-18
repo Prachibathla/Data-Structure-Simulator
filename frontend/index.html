@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structure Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Data Structure Simulator</h1>
+        <p>Interactive C++ Backend / Web Frontend Evaluation</p>
+    </header>
+
+    <main>
+        <section class="glass-panel" id="lru-section">
+            <div class="section-header">
+                <h2>LRU Cache</h2>
+                <div class="stats">
+                    <span class="stat-badge">Hits: <b id="lru-hits">0</b></span>
+                    <span class="stat-badge">Misses: <b id="lru-misses">0</b></span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <input type="number" id="lru-cap" placeholder="Capacity" value="5" min="1" max="20">
+                <button onclick="lruInit()" class="btn btn-primary">Initialize</button>
+                <div class="divider"></div>
+                <input type="text" id="lru-key" placeholder="Key">
+                <input type="text" id="lru-val" placeholder="Value">
+                <button onclick="lruPut()" class="btn btn-accent">Put</button>
+                <button onclick="lruGet()" class="btn btn-secondary">Get</button>
+            </div>
+
+            <div class="lru-visualizer" id="lru-container">
+                <!-- Cache blocks will be injected here -->
+            </div>
+            
+            <div class="log-window" id="lru-log"></div>
+        </section>
+
+        <section class="glass-panel" id="graph-section">
+            <div class="section-header">
+                <h2>Graph Traversal</h2>
+                <div class="toggle-container">
+                    <label>Directed</label>
+                    <label class="switch">
+                        <input type="checkbox" id="graph-directed">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button onclick="graphInit()" class="btn btn-primary">Reset Graph</button>
+                <div class="divider"></div>
+                <input type="text" id="graph-u" placeholder="Node U" maxlength="5">
+                <input type="text" id="graph-v" placeholder="Node V" maxlength="5">
+                <button onclick="graphAddEdge()" class="btn btn-accent">Add Edge</button>
+                <div class="divider"></div>
+                <input type="text" id="graph-start" placeholder="Start Node">
+                <button onclick="graphBfs()" class="btn btn-secondary">BFS</button>
+                <button onclick="graphDfs()" class="btn btn-secondary">DFS</button>
+            </div>
+
+            <div class="graph-visualizer" id="graph-container">
+                <!-- vis.js canvas will be here -->
+            </div>
+
+            <div class="log-window" id="graph-log"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
